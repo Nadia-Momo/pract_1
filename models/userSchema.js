@@ -3,7 +3,6 @@ const bcrypt = require('bcrypt');
 const userSchema=new mongoose.Schema({
 fullname:{
     type:String,
-
 },
 email:{
     type:String,
