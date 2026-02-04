@@ -46,7 +46,6 @@ user.save()
   return  res.status(500).send("Internal server error")
 }
 }
-
 const verifyOtp = async (req, res) => {
   const { email, otp } = req.body;
 
@@ -76,7 +75,6 @@ const verifyOtp = async (req, res) => {
 
   res.status(200).send({ message: "Verified successfully" });
 };
-
 const resendOtp = async (req, res) => {
   try {
     const { email } = req.body;
@@ -120,6 +118,28 @@ const resendOtp = async (req, res) => {
   }
 };
 const signInUser=async(req,res)=>{
-
+// try {
+const {email,password}=req.body;
+  if(!email){
+ return res.status(400).send('Email is required')
+    }
+      if(!isValidEmail(email)){
+        return res.status(400).send('Email is not valid')
+    }
+          if(!password){
+        return res.status(400).send('Password is required')
+    }
+    const existingUser=await userSchema.findOne({email})
+    if(!existingUser){
+   return res.status(400).send("User doesn't exist")
+    }
+ const matchpass=await existingUser.comparePassword(password) 
+ if(!matchpass){
+  return res.status(400).send({message:"Password is incorrect"})
+ }
+res.status(200).send({message:"Sign in successfully"})
+// } catch (error) {
+//   return res.status(500).send({message:"Internal server error"})
+// }
 }
 module.exports={signUpUser,verifyOtp,resendOtp,signInUser}
